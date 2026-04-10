@@ -59,6 +59,7 @@
             opacity: 0;
             transform: translateY(20px);
             pointer-events: none; 
+            position: absolute;
         }
         
         .enhanced-back-button {
@@ -82,15 +83,22 @@
             border: 1px solid rgba(255,255,255,0.1);
             backdrop-filter: blur(10px);
         }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- Header (Logo Kabupaten & Logo Sekolah) -->
+    <!-- Header -->
     <header class="bg-white/10 backdrop-blur-sm shadow-xl p-4 sm:p-6 mb-8 rounded-b-xl border-b-4 border-yellow-400">
         <div class="container mx-auto flex justify-between items-center">
             
-            <!-- Logo Kabupaten (Kiri) -->
             <div class="flex-shrink-0">
                 <img src="logosmk.png" 
                      onerror="this.onerror=null;this.src='https://placehold.co/100x100/3b82f6/ffffff?text=KAB';" 
@@ -98,7 +106,6 @@
                      class="h-20 w-20 sm:h-24 sm:w-24 rounded-full shadow-lg border-2 border-white/50 object-cover bg-white">
             </div>
             
-            <!-- Judul Utama (Tengah) -->
             <div class="text-center flex-grow mx-4">
                 <h1 class="text-2xl sm:text-4xl font-black tracking-tighter text-yellow-400 uppercase leading-none">
                     SMKN 2 TERBANGGI BESAR
@@ -108,7 +115,6 @@
                 </h2>
             </div>
 
-            <!-- Logo Sekolah (Kanan) -->
             <div class="flex-shrink-0">
                 <img src="logokabupaten.png" 
                      onerror="this.onerror=null;this.src='https://placehold.co/100x100/fcd34d/1f2937?text=SMK';" 
@@ -121,7 +127,7 @@
     <!-- Konten Utama -->
     <main class="main-content container mx-auto p-4 sm:px-8">
 
-        <!-- Judul Konten Utama & Tombol Awal -->
+        <!-- Intro -->
         <div id="introSection" class="section-transition text-center mb-8 sm:mb-12">
             <div class="p-4 sm:p-6 rounded-2xl bg-yellow-600/20 border-l-8 border-yellow-400 shadow-2xl transition duration-500 hover:shadow-yellow-400/30">
                 <h3 class="text-3xl sm:text-4xl font-black tracking-tighter text-white uppercase leading-tight">
@@ -148,7 +154,7 @@
             </div>
         </div>
 
-        <!-- Area Input Identitas -->
+        <!-- Identity Section (Pencarian Manual NIS/NISN) -->
         <div id="identitySection" class="section-transition hidden max-w-lg mx-auto bg-white rounded-2xl shadow-2xl p-6 sm:p-8 transform transition duration-500 border-t-8 border-blue-600">
             
             <div class="text-left mb-6">
@@ -164,32 +170,45 @@
                 Cari Data Siswa
             </h4>
 
-            <form id="identityForm">
-                <div class="mb-6">
-                    <label for="inputName" class="block text-sm font-semibold text-gray-700 mb-2">Pilih Nama Siswa</label>
-                    <select id="inputName" required class="w-full p-3 border-2 border-blue-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-gray-900 transition duration-300 hover:border-blue-500 shadow-inner">
-                        <option value="" disabled selected>-- Cari Nama Anda --</option>
-                    </select>
+            <div class="mb-6">
+                <label for="inputNIS" class="block text-sm font-semibold text-gray-700 mb-2">Masukkan NIS atau NISN</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="inputNIS" placeholder="Masukan NIS atau NISN" class="flex-grow p-3 border-2 border-blue-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-gray-900 transition duration-300 hover:border-blue-500 shadow-inner">
+                    <button type="button" id="searchNISButton" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition transform active:scale-95 shadow-lg">
+                        CARI
+                    </button>
+                </div>
+                <p id="searchError" class="text-red-500 text-xs mt-2 font-bold hidden uppercase italic">Siswa tidak ditemukan. Periksa kembali NIS/NISN Anda.</p>
+            </div>
+
+            <!-- Tampilan Data Siswa yang ditemukan -->
+            <div id="foundStudentDisplay" class="hidden animate-fade-in">
+                <div class="mb-4 p-4 bg-blue-50 rounded-xl border-l-4 border-blue-600 shadow-sm">
+                    <label class="block text-[10px] font-bold text-blue-500 uppercase mb-1 tracking-widest">Nama Lengkap</label>
+                    <div id="displayName" class="text-gray-900 font-black text-xl uppercase leading-tight">-</div>
+                    <div id="displayNISFull" class="text-blue-700 font-mono text-xs mt-1">-</div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Kelas</label>
-                        <div id="displayClass" class="p-3 bg-gray-100 rounded-xl text-gray-700 font-bold border border-gray-200">-</div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Kelas</label>
+                        <div id="displayClass" class="text-gray-700 font-bold">-</div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Jurusan</label>
-                        <div id="displayMajor" class="p-3 bg-gray-100 rounded-xl text-gray-700 font-bold border border-gray-200">-</div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Jurusan</label>
+                        <div id="displayMajor" class="text-gray-700 font-bold">-</div>
                     </div>
                 </div>
 
-                <button type="submit" id="continueButton" disabled class="w-full px-4 py-3 bg-blue-600 text-white font-extrabold text-lg rounded-xl shadow-xl hover:bg-blue-700 disabled:opacity-50 transition duration-300 uppercase tracking-wider transform hover:scale-[1.01]">
-                    Tampilkan Draft Nilai
-                </button>
-            </form>
+                <form id="identityForm">
+                    <button type="submit" id="continueButton" class="w-full px-4 py-4 bg-blue-600 text-white font-extrabold text-lg rounded-xl shadow-xl hover:bg-blue-700 transition duration-300 uppercase tracking-wider transform hover:scale-[1.01]">
+                        LIHAT DRAFT NILAI
+                    </button>
+                </form>
+            </div>
         </div>
         
-        <!-- Area Hasil Nilai -->
+        <!-- Result Section -->
         <div id="resultSection" class="section-transition hidden max-w-2xl mx-auto p-4">
             
             <div class="text-center mb-8">
@@ -204,15 +223,16 @@
             <div id="studentInfo" class="text-center bg-white/10 p-6 rounded-xl mb-8 shadow-xl border-t-2 border-yellow-400">
                 <h5 class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">IDENTITAS SISWA</h5>
                 <p class="text-2xl font-black text-white uppercase" id="selectedStudentName">-</p>
+                <p class="text-sm text-yellow-300 font-bold mb-2" id="selectedStudentNIS">-</p>
                 <p class="text-lg text-gray-300 font-medium" id="selectedClassMajor">-</p>
             </div>
 
             <div id="statusCardContainer" class="text-center">
-                <!-- Tabel Nilai akan dimasukkan di sini -->
+                <!-- Score Cards -->
             </div>
         </div>
         
-        <!-- Area Login Admin -->
+        <!-- Admin Login -->
         <div id="adminLoginSection" class="section-transition hidden max-w-sm mx-auto p-6 bg-white rounded-2xl shadow-2xl border-t-8 border-red-600">
              <div class="text-left mb-6">
                 <button id="backButtonFromAdminLogin" class="enhanced-back-button">
@@ -239,7 +259,7 @@
             </form>
         </div>
         
-        <!-- Area Admin Panel -->
+        <!-- Admin Panel -->
         <div id="adminPanelSection" class="section-transition hidden max-w-4xl mx-auto p-6 bg-white rounded-2xl shadow-2xl border-t-8 border-red-600">
             <div class="flex justify-between items-center mb-6 border-b-2 border-red-500 pb-3">
                  <h4 class="text-2xl font-extrabold text-gray-800 uppercase">
@@ -299,6 +319,7 @@
 
     <script>
         let masterStudentStatus; 
+        let currentStudentFound = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             const introSection = document.getElementById('introSection');
@@ -311,12 +332,18 @@
             const backButtonFromResult = document.getElementById('backButtonFromResult'); 
             
             const identityForm = document.getElementById('identityForm');
-            const inputName = document.getElementById('inputName'); 
+            const inputNIS = document.getElementById('inputNIS'); 
+            const searchNISButton = document.getElementById('searchNISButton');
+            const searchError = document.getElementById('searchError');
+            const foundStudentDisplay = document.getElementById('foundStudentDisplay');
+            
+            const displayName = document.getElementById('displayName');
+            const displayNISFull = document.getElementById('displayNISFull');
             const displayClass = document.getElementById('displayClass');
             const displayMajor = document.getElementById('displayMajor');
-            const continueButton = document.getElementById('continueButton');
             
             const selectedStudentName = document.getElementById('selectedStudentName');
+            const selectedStudentNIS = document.getElementById('selectedStudentNIS');
             const selectedClassMajor = document.getElementById('selectedClassMajor');
             const statusCardContainer = document.getElementById('statusCardContainer'); 
             
@@ -339,6 +366,7 @@
             
             const ADMIN_PASSWORD = 'lab15.30'; 
 
+            // DATA MASTER
             const rawData = [
                 // XII DPIB 1
                 { name: "AGUS MAULANA IKHSAN", nis: "22023102/0074793626", class: "XII DPIB 1", m1: 80.48, m2: 80.50 },
@@ -485,25 +513,34 @@
             masterStudentStatus = {};
             rawData.forEach(item => {
                 masterStudentStatus[item.name] = { 
+                    name: item.name,
+                    nis: item.nis,
                     m1: item.m1, 
                     m2: item.m2, 
                     class: item.class 
                 };
             });
 
-            function populateStudentNames() {
-                inputName.innerHTML = '<option value="" disabled selected>-- Cari Nama Anda --</option>';
-                const allNames = Object.keys(masterStudentStatus).sort();
+            function findStudentByNIS(inputVal) {
+                const search = inputVal.trim();
+                if (!search) return null;
                 
-                allNames.forEach(name => {
+                return Object.values(masterStudentStatus).find(s => {
+                    // Cek apakah input sama dengan NIS atau NISN (data dipisah tanda /)
+                    const parts = s.nis.split('/');
+                    return parts.some(p => p.trim() === search) || s.nis === search;
+                });
+            }
+
+            function populateAdminStudentSelector() {
+                adminStudentSelector.innerHTML = '<option value="" disabled selected>-- Pilih Nama Siswa --</option>';
+                Object.keys(masterStudentStatus).sort().forEach(name => {
                     const opt = document.createElement('option');
                     opt.value = name;
                     opt.textContent = name;
-                    opt.dataset.class = masterStudentStatus[name].class;
-                    inputName.appendChild(opt);
+                    adminStudentSelector.appendChild(opt);
                 });
             }
-            populateStudentNames();
 
             function showSection(targetSection) {
                 [...sections, adminLoginSection, adminPanelSection].forEach(section => {
@@ -518,23 +555,34 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
-            inputName.addEventListener('change', () => {
-                const selectedOpt = inputName.options[inputName.selectedIndex];
-                const clsInfo = selectedOpt.dataset.class;
-                const parts = clsInfo.split(' ');
-                displayClass.textContent = parts[0] + ' ' + parts[1];
-                displayMajor.textContent = parts[2] + (parts[3] ? ' ' + parts[3] : '');
-                continueButton.disabled = false;
+            // Logika Pencarian
+            searchNISButton.addEventListener('click', () => {
+                const val = inputNIS.value.trim();
+                const student = findStudentByNIS(val);
+                
+                if (student) {
+                    currentStudentFound = student;
+                    searchError.classList.add('hidden');
+                    
+                    displayName.textContent = student.name;
+                    displayNISFull.textContent = "NIS/NISN: " + student.nis;
+                    
+                    const parts = student.class.split(' ');
+                    displayClass.textContent = parts[0]; // Hasil: XII
+                    displayMajor.textContent = parts.slice(1).join(' '); // Hasil: DPIB 1 atau TKP 2
+                    
+                    foundStudentDisplay.classList.remove('hidden');
+                } else {
+                    currentStudentFound = null;
+                    searchError.classList.remove('hidden');
+                    foundStudentDisplay.classList.add('hidden');
+                }
             });
 
             function renderOverallStatusCard(studentName) {
                 const data = masterStudentStatus[studentName];
-                const m1Value = data.m1 || 0;
-                const m2Value = data.m2 || 0;
-                
-                // Format to 2 decimal places for display
-                const m1Display = m1Value.toFixed(2);
-                const m2Display = m2Value.toFixed(2);
+                const m1Val = data.m1 || 0;
+                const m2Val = data.m2 || 0;
 
                 const cardHTML = `
                     <div class="score-card p-6 sm:p-10 rounded-3xl shadow-2xl mx-auto w-full max-w-lg transition duration-500 border-2 border-yellow-400/30">
@@ -546,20 +594,20 @@
                             <div class="flex flex-col">
                                 <div class="flex justify-between items-end mb-2">
                                     <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">Dasar-dasar Program Keahlian</span>
-                                    <span class="text-2xl font-black text-white">${m1Display}</span>
+                                    <span class="text-2xl font-black text-white">${m1Val.toFixed(2)}</span>
                                 </div>
                                 <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                                    <div class="bg-blue-500 h-full transition-all duration-1000" style="width: ${m1Value}%"></div>
+                                    <div class="bg-blue-500 h-full transition-all duration-1000" style="width: ${m1Val}%"></div>
                                 </div>
                             </div>
 
                             <div class="flex flex-col">
                                 <div class="flex justify-between items-end mb-2">
                                     <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">Mata Pelajaran Pilihan</span>
-                                    <span class="text-2xl font-black text-white">${m2Display}</span>
+                                    <span class="text-2xl font-black text-white">${m2Val.toFixed(2)}</span>
                                 </div>
                                 <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                                    <div class="bg-yellow-500 h-full transition-all duration-1000" style="width: ${m2Value}%"></div>
+                                    <div class="bg-yellow-500 h-full transition-all duration-1000" style="width: ${m2Val}%"></div>
                                 </div>
                             </div>
                         </div>
@@ -574,46 +622,25 @@
                 statusCardContainer.innerHTML = cardHTML;
             }
 
-            function populateAdminStudentSelector() {
-                adminStudentSelector.innerHTML = '<option value="" disabled selected>-- Pilih Nama Siswa --</option>';
-                Object.keys(masterStudentStatus).sort().forEach(name => {
-                    const opt = document.createElement('option');
-                    opt.value = name;
-                    opt.textContent = name;
-                    adminStudentSelector.appendChild(opt);
-                });
-            }
-
-            adminStudentSelector.addEventListener('change', (e) => {
-                const name = e.target.value;
-                const data = masterStudentStatus[name];
-                adminSelectedStudentName.textContent = name;
-                
-                // Format values to 2 decimal places in admin input
-                adminM1.value = (data.m1 || 0).toFixed(2);
-                adminM2.value = (data.m2 || 0).toFixed(2);
-                
-                adminUpdateFormContainer.classList.remove('hidden');
-            });
-
             checkButton.addEventListener('click', () => showSection(identitySection));
             
             backButtonFromIdentity.addEventListener('click', () => {
                 showSection(introSection);
-                identityForm.reset();
-                displayClass.textContent = "-";
-                displayMajor.textContent = "-";
-                continueButton.disabled = true;
+                inputNIS.value = "";
+                foundStudentDisplay.classList.add('hidden');
+                searchError.classList.add('hidden');
+                currentStudentFound = null;
             });
 
             identityForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const name = inputName.value;
-                const cls = inputName.options[inputName.selectedIndex].dataset.class;
-                selectedStudentName.textContent = name;
-                selectedClassMajor.textContent = cls;
-                renderOverallStatusCard(name);
-                showSection(resultSection);
+                if (currentStudentFound) {
+                    selectedStudentName.textContent = currentStudentFound.name;
+                    selectedStudentNIS.textContent = currentStudentFound.nis;
+                    selectedClassMajor.textContent = currentStudentFound.class;
+                    renderOverallStatusCard(currentStudentFound.name);
+                    showSection(resultSection);
+                }
             });
 
             backButtonFromResult.addEventListener('click', () => showSection(identitySection));
@@ -629,6 +656,15 @@
                 } else {
                     adminLoginError.classList.remove('hidden');
                 }
+            });
+
+            adminStudentSelector.addEventListener('change', (e) => {
+                const name = e.target.value;
+                const data = masterStudentStatus[name];
+                adminSelectedStudentName.textContent = name;
+                adminM1.value = (data.m1 || 0).toFixed(2);
+                adminM2.value = (data.m2 || 0).toFixed(2);
+                adminUpdateFormContainer.classList.remove('hidden');
             });
 
             adminLogoutButton.addEventListener('click', () => showSection(introSection));
