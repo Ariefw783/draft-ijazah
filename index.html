@@ -8,11 +8,16 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* Mengatur font dasar untuk tampilan yang lebih baik */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Bebas+Neue&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Bebas+Neue&family=Lexend:wght@300;400;600;800&display=swap');
         
         .footer-font {
             font-family: 'Bebas Neue', cursive;
             letter-spacing: 0.05em;
+        }
+
+        .title-stylish {
+            font-family: 'Lexend', sans-serif;
+            letter-spacing: -0.02em;
         }
 
         body {
@@ -28,98 +33,129 @@
                               linear-gradient(45deg, rgba(22, 78, 99, 0.4) 25%, transparent 25%),
                               linear-gradient(315deg, rgba(22, 78, 99, 0.4) 25%, #0F3B4A 25%);
             background-size: 40px 40px;
+            overflow-x: hidden;
+            perspective: 1200px;
         }
         
-        .main-content {
-            flex-grow: 1;
+        .header-custom-bg {
+            background: rgba(255, 255, 255, 0.05);
+            background-image: radial-gradient(circle at 2px 2px, rgba(251, 191, 36, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        /* LOADING ANIMATION */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 59, 74, 0.9);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            transition: opacity 0.4s ease;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .loader-progress {
+            position: absolute;
+            height: 100%;
+            width: 50%;
+            background: #FBBF24;
+            border-radius: 10px;
+            animation: loadingMove 1.5s infinite ease-in-out;
+        }
+
+        @keyframes loadingMove {
+            0% { left: -50%; }
+            100% { left: 100%; }
+        }
+
+        /* TRANSITIONS */
+        .section-transition {
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            opacity: 1;
+            transform: translateZ(0);
+        }
+        .section-transition.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            pointer-events: none; 
+        }
+
+        /* SCORE CARD ENHANCEMENT */
+        .score-card-container {
+            background: linear-gradient(165deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+            border-radius: 2.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .score-card-container:hover {
+            transform: translateZ(20px) rotateX(1deg);
+        }
+
+        .progress-3d {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        /* BUTTONS */
+        .primary-btn {
+            background: linear-gradient(to bottom, #FBBF24, #F59E0B);
+            box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px -5px rgba(245, 158, 11, 0.5);
         }
 
         @keyframes pulse-light {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.3; transform: scale(0.9); }
         }
-
         .blinking-icon {
-            animation: pulse-light 1.2s infinite ease-in-out;
-        }
-
-        .check-button, .admin-button {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .check-button:hover, .admin-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px -5px rgba(251, 191, 36, 0.5), 0 4px 6px -2px rgba(251, 191, 36, 0.1); 
-        }
-        
-        .section-transition {
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-            transform: translateY(0);
-        }
-        .section-transition.hidden {
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none; 
-            position: absolute;
-        }
-        
-        .enhanced-back-button {
-            padding: 0.75rem 1.5rem; 
-            background-color: #3b82f6; 
-            color: white;
-            font-weight: bold;
-            border-radius: 0.75rem; 
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.2s, transform 0.2s;
-            display: inline-flex;
-            align-items: center;
-        }
-        .enhanced-back-button:hover {
-            background-color: #2563eb;
-            transform: scale(1.03);
-        }
-
-        .score-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-            border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .animate-fade-in {
-            animation: fadeIn 0.4s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            animation: pulse-light 1.5s infinite ease-in-out;
         }
     </style>
 </head>
 <body class="antialiased">
 
+    <!-- Loading Screen -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="text-yellow-400 font-bold tracking-widest text-sm uppercase">Sabar</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
     <!-- Header -->
-    <header class="bg-white/10 backdrop-blur-sm shadow-xl p-4 sm:p-6 mb-8 rounded-b-xl border-b-4 border-yellow-400">
-        <div class="container mx-auto flex justify-between items-center">
-            
+    <header class="header-custom-bg shadow-2xl p-4 sm:p-6 mb-8 rounded-b-[2.5rem] border-b-4 border-yellow-400 relative overflow-hidden">
+        <div class="container mx-auto flex justify-between items-center relative z-10">
             <div class="flex-shrink-0">
-                <img src="logosmk.png" 
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/3b82f6/ffffff?text=KAB';" 
-                     alt="Logo Kabupaten" 
-                     class="h-20 w-20 sm:h-24 sm:w-24 rounded-full shadow-lg border-2 border-white/50 object-cover bg-white">
+                <img src="logosmk.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3b82f6/ffffff?text=SMK';" alt="Logo SMK" class="h-20 w-20 sm:h-24 sm:w-24 rounded-full shadow-2xl border-2 border-white/40 object-cover bg-white">
             </div>
             
             <div class="text-center flex-grow mx-4">
-                <h1 class="text-2xl sm:text-4xl font-black tracking-tighter text-yellow-400 uppercase leading-none">
-                    SMKN 2 TERBANGGI BESAR
-                </h1>
-                <h2 class="text-xs sm:text-lg font-medium text-gray-200 mt-2 uppercase tracking-widest">
-                    DRAFT NILAI IJAZAH JURUSAN DPIB & TKP
-                </h2>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tighter text-yellow-400 uppercase leading-none drop-shadow-lg">SMKN 2 TERBANGGI BESAR</h1>
+                <h2 class="text-[10px] sm:text-lg font-medium text-gray-200 mt-2 uppercase tracking-[0.2em] opacity-80">DRAFT NILAI IJAZAH JURUSAN DPIB & TKP</h2>
             </div>
 
             <div class="flex-shrink-0">
-                <img src="logokabupaten.png" 
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/fcd34d/1f2937?text=SMK';" 
-                     alt="Logo Sekolah" 
-                     class="h-20 w-20 sm:h-24 sm:w-24 rounded-full shadow-lg border-2 border-white/50 object-cover bg-white">
+                <img src="logokabupaten.png" onerror="this.onerror=null;this.src='https://placehold.co/100x100/fcd34d/1f2937?text=KAB';" alt="Logo Kabupaten" class="h-20 w-20 sm:h-24 sm:w-24 rounded-full shadow-2xl border-2 border-white/40 object-cover bg-white">
             </div>
         </div>
     </header>
@@ -127,192 +163,154 @@
     <!-- Konten Utama -->
     <main class="main-content container mx-auto p-4 sm:px-8">
 
-        <!-- Intro -->
-        <div id="introSection" class="section-transition text-center mb-8 sm:mb-12">
-            <div class="p-4 sm:p-6 rounded-2xl bg-yellow-600/20 border-l-8 border-yellow-400 shadow-2xl transition duration-500 hover:shadow-yellow-400/30">
-                <h3 class="text-3xl sm:text-4xl font-black tracking-tighter text-white uppercase leading-tight">
-                    INFORMASI DRAFT NILAI IJAZAH
+        <!-- Intro Section -->
+        <div id="introSection" class="section-transition text-center mb-8">
+            <div class="p-8 sm:p-12 rounded-[2.5rem] bg-white/5 border-l-8 border-yellow-400 shadow-2xl backdrop-blur-sm transform transition duration-500 hover:bg-white/10">
+                <h3 class="title-stylish text-3xl sm:text-5xl font-extrabold text-white leading-tight uppercase">
+                    Informasi Draft Nilai Ijazah
                 </h3>
-                <p class="text-xl sm:text-2xl font-bold text-yellow-300 mt-1 leading-none uppercase">
-                    TAHUN PELAJARAN 2025/2026
+                <p class="text-xl sm:text-2xl font-semibold text-yellow-400 mt-3 leading-none uppercase tracking-widest">
+                    Tahun Pelajaran 2025/2026
                 </p>
             </div>
             
-            <p class="mt-8 mb-8 text-gray-400 italic font-medium tracking-wide">
-                Silakan cek rincian nilai ijazah kejuruan Anda melalui tombol di bawah ini.
+            <p class="mt-12 mb-8 text-gray-400 italic font-medium tracking-wide">
+                Gunakan NIS atau NISN Anda untuk memvalidasi draft nilai kejuruan.
             </p>
             
-            <button id="checkButton" class="check-button px-10 py-4 bg-yellow-400 text-gray-900 font-extrabold text-xl rounded-full shadow-lg hover:bg-yellow-300 focus:outline-none focus:ring-4 focus:ring-yellow-500 focus:ring-opacity-50 uppercase tracking-widest transition duration-300">
-                CEK NILAI SAYA
+            <button id="checkButton" class="primary-btn px-14 py-5 text-gray-900 font-black text-xl rounded-full uppercase tracking-widest">
+                Mulai Pengecekan
             </button>
 
-            <div class="mt-4">
-                <button id="adminLoginLink" class="admin-button px-4 py-2 bg-red-600 text-white font-bold text-xs rounded-lg shadow-md hover:bg-red-700 transition duration-150 transform hover:scale-105 flex items-center mx-auto">
-                    <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
-                    ADMIN
+            <div class="mt-8">
+                <button id="adminLoginLink" class="px-5 py-2 bg-red-600/20 hover:bg-red-600 text-white font-bold text-xs rounded-xl border border-red-600/50 transition-all flex items-center mx-auto">
+                    ADMIN LOGIN
                 </button>
             </div>
         </div>
 
-        <!-- Identity Section (Pencarian Manual NIS/NISN) -->
-        <div id="identitySection" class="section-transition hidden max-w-lg mx-auto bg-white rounded-2xl shadow-2xl p-6 sm:p-8 transform transition duration-500 border-t-8 border-blue-600">
-            
-            <div class="text-left mb-6">
-                <button id="backButtonFromIdentity" class="enhanced-back-button">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                    </svg>
-                    KEMBALI KE BERANDA
+        <!-- Step 1: Input NIS Section -->
+        <div id="identitySection" class="section-transition hidden max-w-lg mx-auto bg-white rounded-[2.5rem] shadow-2xl p-8 sm:p-10 border-t-8 border-blue-600">
+            <div class="text-left mb-8">
+                <button id="backButtonFromIdentity" class="flex items-center text-blue-600 font-bold hover:translate-x-[-4px] transition-transform">
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    BERANDA
                 </button>
             </div>
 
-            <h4 class="text-2xl font-extrabold text-gray-800 mb-6 text-center border-b-2 border-yellow-400 pb-3 uppercase">
-                Cari Data Siswa
-            </h4>
+            <h4 class="title-stylish text-2xl font-extrabold text-gray-800 mb-8 text-center border-b pb-4 uppercase">MASUKKAN NIS ATAU NISN</h4>
 
-            <div class="mb-6">
-                <label for="inputNIS" class="block text-sm font-semibold text-gray-700 mb-2">Masukkan NIS atau NISN</label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="inputNIS" placeholder="Masukan NIS atau NISN" class="flex-grow p-3 border-2 border-blue-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-gray-900 transition duration-300 hover:border-blue-500 shadow-inner">
-                    <button type="button" id="searchNISButton" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition transform active:scale-95 shadow-lg">
-                        CARI
-                    </button>
+            <div class="space-y-6">
+                <div>
+                    <label for="inputNIS" class="block text-xs font-black text-gray-400 uppercase mb-2 ml-1">NIS / NISN</label>
+                    <input type="text" id="inputNIS" placeholder="***" class="w-full p-5 border-2 border-blue-50 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 text-gray-900 transition shadow-inner text-lg font-black tracking-wider text-center">
                 </div>
-                <p id="searchError" class="text-red-500 text-xs mt-2 font-bold hidden uppercase italic">Siswa tidak ditemukan. Periksa kembali NIS/NISN Anda.</p>
+                <button type="button" id="searchNISButton" class="w-full py-5 bg-blue-600 text-white font-black rounded-2xl hover:bg-blue-700 transition shadow-xl uppercase tracking-widest">
+                    Cari Data
+                </button>
+                <p id="searchError" class="text-red-500 text-xs font-bold hidden text-center italic uppercase">Data tidak ditemukan!</p>
+            </div>
+        </div>
+
+        <!-- Step 2: Data Profile Section -->
+        <div id="dataProfileSection" class="section-transition hidden max-w-lg mx-auto bg-white rounded-[2.5rem] shadow-2xl p-8 sm:p-10 border-t-8 border-green-500">
+            <h4 class="title-stylish text-2xl font-extrabold text-gray-800 mb-8 text-center border-b pb-4 uppercase">Profil Siswa</h4>
+            
+            <div class="space-y-4 mb-8">
+                <div class="p-6 bg-green-50 rounded-3xl border-l-8 border-green-500">
+                    <span class="text-[10px] font-black text-green-600 uppercase tracking-widest">Nama Lengkap</span>
+                    <div id="displayName" class="text-gray-900 font-black text-2xl uppercase mt-1">-</div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 rounded-2xl border">
+                        <span class="text-[10px] font-black text-gray-400 uppercase">Kelas</span>
+                        <div id="displayClass" class="text-gray-800 font-black">-</div>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-2xl border">
+                        <span class="text-[10px] font-black text-gray-400 uppercase">Jurusan</span>
+                        <div id="displayMajor" class="text-gray-800 font-black">-</div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Tampilan Data Siswa yang ditemukan -->
-            <div id="foundStudentDisplay" class="hidden animate-fade-in">
-                <div class="mb-4 p-4 bg-blue-50 rounded-xl border-l-4 border-blue-600 shadow-sm">
-                    <label class="block text-[10px] font-bold text-blue-500 uppercase mb-1 tracking-widest">Nama Lengkap</label>
-                    <div id="displayName" class="text-gray-900 font-black text-xl uppercase leading-tight">-</div>
-                    <div id="displayNISFull" class="text-blue-700 font-mono text-xs mt-1">-</div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Kelas</label>
-                        <div id="displayClass" class="text-gray-700 font-bold">-</div>
-                    </div>
-                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Jurusan</label>
-                        <div id="displayMajor" class="text-gray-700 font-bold">-</div>
-                    </div>
-                </div>
-
-                <form id="identityForm">
-                    <button type="submit" id="continueButton" class="w-full px-4 py-4 bg-blue-600 text-white font-extrabold text-lg rounded-xl shadow-xl hover:bg-blue-700 transition duration-300 uppercase tracking-wider transform hover:scale-[1.01]">
-                        LIHAT DRAFT NILAI
-                    </button>
-                </form>
-            </div>
+            <button id="viewScoresBtn" class="w-full py-5 bg-green-600 text-white font-black rounded-2xl hover:bg-green-700 transition shadow-xl uppercase tracking-widest">
+                Lihat Draft Nilai
+            </button>
+            <button id="cancelProfileBtn" class="w-full mt-4 text-gray-400 font-bold uppercase text-xs">Bukan Saya, Kembali</button>
         </div>
         
-        <!-- Result Section -->
-        <div id="resultSection" class="section-transition hidden max-w-2xl mx-auto p-4">
-            
-            <div class="text-center mb-8">
-                 <button id="backButtonFromResult" class="enhanced-back-button bg-purple-600 hover:bg-purple-700">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                    KEMBALI
+        <!-- Step 3: Result Section -->
+        <div id="resultSection" class="section-transition hidden max-w-2xl mx-auto">
+            <div class="text-center mb-10">
+                 <button id="backButtonFromResult" class="px-8 py-3 bg-purple-600/20 border border-purple-500/50 hover:bg-purple-600 text-white font-black rounded-2xl transition shadow-lg text-sm uppercase">
+                    ← Kembali
                 </button>
             </div>
             
-            <div id="studentInfo" class="text-center bg-white/10 p-6 rounded-xl mb-8 shadow-xl border-t-2 border-yellow-400">
-                <h5 class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">IDENTITAS SISWA</h5>
-                <p class="text-2xl font-black text-white uppercase" id="selectedStudentName">-</p>
-                <p class="text-sm text-yellow-300 font-bold mb-2" id="selectedStudentNIS">-</p>
-                <p class="text-lg text-gray-300 font-medium" id="selectedClassMajor">-</p>
+            <div id="studentInfoCard" class="bg-white/10 p-8 rounded-[2.5rem] mb-10 shadow-2xl border border-white/10 backdrop-blur-xl relative overflow-hidden">
+                <h5 class="text-[10px] font-black text-yellow-400 uppercase tracking-[0.3em] mb-4">DRAFT NILAI IJAZAH</h5>
+                <p class="text-3xl font-black text-white uppercase" id="selectedStudentName">-</p>
+                <p class="text-sm text-yellow-300 font-mono mt-1" id="selectedStudentNIS">-</p>
+                <div class="mt-4 inline-block px-5 py-2 bg-yellow-400 text-gray-900 rounded-full font-black text-xs uppercase tracking-widest" id="selectedClassMajor">
+                    -
+                </div>
             </div>
 
-            <div id="statusCardContainer" class="text-center">
-                <!-- Score Cards -->
-            </div>
+            <div id="statusCardContainer"></div>
         </div>
         
         <!-- Admin Login -->
-        <div id="adminLoginSection" class="section-transition hidden max-w-sm mx-auto p-6 bg-white rounded-2xl shadow-2xl border-t-8 border-red-600">
+        <div id="adminLoginSection" class="section-transition hidden max-w-sm mx-auto p-8 bg-white rounded-[2.5rem] shadow-2xl border-t-8 border-red-600">
              <div class="text-left mb-6">
-                <button id="backButtonFromAdminLogin" class="enhanced-back-button">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                    </svg>
-                    KEMBALI KE BERANDA
-                </button>
+                <button id="backButtonFromAdminLogin" class="text-red-600 font-bold uppercase text-xs">Kembali</button>
             </div>
-            <h4 class="text-2xl font-extrabold text-gray-800 mb-6 text-center border-b-2 border-red-500 pb-3 uppercase">
-                Login Admin
-            </h4>
-            <form id="adminLoginForm">
-                <div class="mb-6">
-                    <label for="adminPasswordInput" class="block text-sm font-semibold text-gray-700 mb-2">Kata Sandi</label>
-                    <input type="password" id="adminPasswordInput" required placeholder="Masukkan Kata Sandi..." class="w-full p-3 border-2 border-gray-300 rounded-xl focus:ring-red-500 focus:border-red-500 text-gray-900 transition duration-300 shadow-inner"/>
-                </div>
-                <button type="submit" class="w-full px-4 py-3 bg-red-600 text-white font-extrabold text-lg rounded-xl shadow-xl hover:bg-red-700 transition duration-300 uppercase tracking-wider transform hover:scale-[1.01]">
-                    LOGIN
-                </button>
-                <p id="adminLoginError" class="mt-4 text-center text-red-600 font-medium hidden">
-                    Kata sandi salah.
-                </p>
+            <h4 class="title-stylish text-2xl font-extrabold text-gray-800 mb-8 text-center border-b pb-4">ADMIN ACCESS</h4>
+            <form id="adminLoginForm" class="space-y-6">
+                <input type="password" id="adminPasswordInput" required placeholder="PASSWORD" class="w-full p-5 border-2 border-gray-100 rounded-2xl focus:border-red-500 text-gray-900 text-center font-black tracking-[0.5em]"/>
+                <button type="submit" class="w-full py-5 bg-red-600 text-white font-black rounded-2xl shadow-xl uppercase">Login</button>
+                <p id="adminLoginError" class="text-red-600 font-bold text-center text-xs hidden uppercase">Password Salah!</p>
             </form>
         </div>
         
         <!-- Admin Panel -->
-        <div id="adminPanelSection" class="section-transition hidden max-w-4xl mx-auto p-6 bg-white rounded-2xl shadow-2xl border-t-8 border-red-600">
-            <div class="flex justify-between items-center mb-6 border-b-2 border-red-500 pb-3">
-                 <h4 class="text-2xl font-extrabold text-gray-800 uppercase">
-                    Manajemen Nilai
-                </h4>
-                <button id="adminLogoutButton" class="px-6 py-2 bg-red-500 text-white font-bold rounded-lg shadow-md hover:bg-red-600 transition duration-150 flex items-center transform hover:scale-[1.05]">
-                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                    </svg>
-                    LOGOUT
-                </button>
+        <div id="adminPanelSection" class="section-transition hidden max-w-4xl mx-auto p-8 bg-white rounded-[2.5rem] shadow-2xl border-t-8 border-red-600">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                 <h4 class="text-2xl font-black text-gray-800 uppercase tracking-tighter">Database Management</h4>
+                <button id="adminLogoutButton" class="px-6 py-2 bg-red-100 text-red-600 font-black rounded-xl hover:bg-red-600 hover:text-white transition">LOGOUT</button>
             </div>
-            
-            <div class="mb-6">
-                <label for="adminStudentSelector" class="block text-sm font-semibold text-gray-700 mb-2">Pilih Nama Siswa</label>
-                <select id="adminStudentSelector" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 text-gray-900 transition duration-300 shadow-inner">
-                    <option value="" disabled selected>-- Pilih Nama Siswa --</option>
-                </select>
+            <div class="mb-8">
+                <select id="adminStudentSelector" class="w-full p-4 border-2 rounded-2xl font-bold text-gray-900"></select>
             </div>
-
-            <div id="adminUpdateFormContainer" class="p-4 bg-gray-50 rounded-xl border border-gray-200 hidden transition duration-300">
-                <h5 class="text-xl font-bold text-gray-800 mb-6">Perbarui Nilai: <span id="adminSelectedStudentName" class="text-blue-600 uppercase"></span></h5>
-                <form id="adminUpdateForm">
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Dasar-dasar Program Keahlian</label>
-                            <input type="number" id="adminM1" min="0" max="100" step="0.01" required class="w-full p-3 border-2 border-gray-300 rounded-xl text-gray-900 font-bold focus:border-blue-500" placeholder="0.00"/>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Mata Pelajaran Pilihan</label>
-                            <input type="number" id="adminM2" min="0" max="100" step="0.01" required class="w-full p-3 border-2 border-gray-300 rounded-xl text-gray-900 font-bold focus:border-blue-500" placeholder="0.00"/>
-                        </div>
+            <div id="adminUpdateFormContainer" class="p-8 bg-gray-50 rounded-3xl border hidden">
+                <h5 class="text-lg font-black text-gray-800 mb-6">Update Nilai: <span id="adminSelectedStudentName" class="text-blue-600 uppercase"></span></h5>
+                <form id="adminUpdateForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">DPK (M1)</label>
+                        <input type="number" id="adminM1" step="0.01" required class="w-full p-4 border-2 rounded-xl text-gray-900 font-black text-xl text-center"/>
                     </div>
-
-                    <button type="submit" class="w-full px-4 py-4 bg-blue-600 text-white font-extrabold text-lg rounded-xl shadow-lg hover:bg-blue-700 transition duration-300 uppercase tracking-widest">
-                        SIMPAN NILAI
-                    </button>
-                    <p id="adminSaveMessage" class="mt-4 text-center text-green-600 font-bold hidden"></p>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">PILIHAN (M2)</label>
+                        <input type="number" id="adminM2" step="0.01" required class="w-full p-4 border-2 rounded-xl text-gray-900 font-black text-xl text-center"/>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">PKWU (M3)</label>
+                        <input type="number" id="adminM3" step="0.01" required class="w-full p-4 border-2 rounded-xl text-gray-900 font-black text-xl text-center"/>
+                    </div>
+                    <button type="submit" class="md:col-span-3 py-5 bg-blue-600 text-white font-black rounded-2xl shadow-xl uppercase">Simpan Perubahan</button>
+                    <p id="adminSaveMessage" class="md:col-span-3 text-center text-green-600 font-black hidden"></p>
                 </form>
             </div>
         </div>
-
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900/50 backdrop-blur-sm p-4 border-t-4 border-yellow-400/50">
+    <footer class="bg-gray-900/80 backdrop-blur-md p-6 border-t-4 border-yellow-400 mt-auto">
         <div class="container mx-auto flex flex-col sm:flex-row items-center justify-center text-center">
-            <p class="text-sm font-light text-gray-400 order-2 sm:order-1 flex-grow text-center footer-font text-lg">
+            <p class="text-sm font-light text-gray-400 footer-font text-xxl uppercase">
                 &copy; 2026 - DESIGN & DEVELOPMENT BY: ARFWCVK
             </p>
-            <div class="order-1 sm:order-2 mx-auto sm:mx-4 mb-2 sm:mb-0"> 
-                <div class="w-4 h-4 bg-yellow-400 rounded-sm shadow-xl blinking-icon"></div>
+            <div class="mx-4 mb-3 sm:mb-0"> 
+                <div class="w-4 h-4 bg-yellow-400 rounded blinking-icon"></div>
             </div>
         </div>
     </footer>
@@ -323,400 +321,341 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const introSection = document.getElementById('introSection');
-            const checkButton = document.getElementById('checkButton');
             const identitySection = document.getElementById('identitySection');
+            const dataProfileSection = document.getElementById('dataProfileSection');
             const resultSection = document.getElementById('resultSection'); 
-            const sections = [introSection, identitySection, resultSection];
+            const loadingOverlay = document.getElementById('loadingOverlay');
             
-            const backButtonFromIdentity = document.getElementById('backButtonFromIdentity');
-            const backButtonFromResult = document.getElementById('backButtonFromResult'); 
-            
-            const identityForm = document.getElementById('identityForm');
-            const inputNIS = document.getElementById('inputNIS'); 
-            const searchNISButton = document.getElementById('searchNISButton');
-            const searchError = document.getElementById('searchError');
-            const foundStudentDisplay = document.getElementById('foundStudentDisplay');
-            
-            const displayName = document.getElementById('displayName');
-            const displayNISFull = document.getElementById('displayNISFull');
-            const displayClass = document.getElementById('displayClass');
-            const displayMajor = document.getElementById('displayMajor');
-            
-            const selectedStudentName = document.getElementById('selectedStudentName');
-            const selectedStudentNIS = document.getElementById('selectedStudentNIS');
-            const selectedClassMajor = document.getElementById('selectedClassMajor');
-            const statusCardContainer = document.getElementById('statusCardContainer'); 
-            
-            const adminLoginLink = document.getElementById('adminLoginLink');
-            const adminLoginSection = document.getElementById('adminLoginSection');
-            const backButtonFromAdminLogin = document.getElementById('backButtonFromAdminLogin');
-            const adminLoginForm = document.getElementById('adminLoginForm');
-            const adminPasswordInput = document.getElementById('adminPasswordInput');
-            const adminLoginError = document.getElementById('adminLoginError');
-            
-            const adminPanelSection = document.getElementById('adminPanelSection');
-            const adminLogoutButton = document.getElementById('adminLogoutButton');
-            const adminStudentSelector = document.getElementById('adminStudentSelector');
-            const adminUpdateFormContainer = document.getElementById('adminUpdateFormContainer');
-            const adminSelectedStudentName = document.getElementById('adminSelectedStudentName');
-            const adminUpdateForm = document.getElementById('adminUpdateForm');
-            const adminM1 = document.getElementById('adminM1');
-            const adminM2 = document.getElementById('adminM2');
-            const adminSaveMessage = document.getElementById('adminSaveMessage');
-            
-            const ADMIN_PASSWORD = 'lab15.30'; 
+            const allSections = [introSection, identitySection, dataProfileSection, resultSection, 
+                               document.getElementById('adminLoginSection'), document.getElementById('adminPanelSection')];
 
-            // DATA MASTER
-            const rawData = [
-                // XII DPIB 1
-                { name: "AGUS MAULANA IKHSAN", nis: "22023102/0074793626", class: "XII DPIB 1", m1: 80.48, m2: 80.50 },
-                { name: "APRILIA DWI LESTARI", nis: "22023105/0088211452", class: "XII DPIB 1", m1: 70.28, m2: 70.28 },
-                { name: "AZAHRA ANISA", nis: "22023106/0086235600", class: "XII DPIB 1", m1: 80.28, m2: 80.30 },
-                { name: "CAHAYA WULANDARI", nis: "22023109/0084230844", class: "XII DPIB 1", m1: 70.35, m2: 70.43 },
-                { name: "CLAUDIA DHIZA SHEZA MALIKA", nis: "22023110/0088427734", class: "XII DPIB 1", m1: 70.48, m2: 70.48 },
-                { name: "DAMAR DWI BIMANDIKA", nis: "22023111/0073288475", class: "XII DPIB 1", m1: 80.00, m2: 80.00 },
-                { name: "DUWI NOFI WULANDARI", nis: "22023112/0079570352", class: "XII DPIB 1", m1: 70.48, m2: 70.30 },
-                { name: "LARASATI CAHYANING PUTRI HERNADI", nis: "22023117/0069900554", class: "XII DPIB 1", m1: 80.48, m2: 80.28 },
-                { name: "MUHAMAD LUTFI PRATAMA", nis: "22023121/0084239721", class: "XII DPIB 1", m1: 70.30, m2: 70.18 },
-                { name: "MUHAMMAD IHCAN ILHAM", nis: "22023123/0084362250", class: "XII DPIB 1", m1: 55.00, m2: 50.00 },
-                { name: "MUHAMMAD RIZKY", nis: "22023126/3079126396", class: "XII DPIB 1", m1: 80.35, m2: 80.35 },
-                { name: "NADIA NURUL AFIFA", nis: "22023128/0073048466", class: "XII DPIB 1", m1: 80.38, m2: 80.38 },
-                { name: "NAWANG AUFA QUROTA AKYUN", nis: "22023130/0079268615", class: "XII DPIB 1", m1: 70.20, m2: 80.45 },
-                { name: "QURROTA A'YUN", nis: "22023132/0089002436", class: "XII DPIB 1", m1: 80.58, m2: 80.38 },
-                { name: "RAIHAN HAKIM", nis: "22023133/0078666338", class: "XII DPIB 1", m1: 80.35, m2: 80.38 },
-                { name: "WANTI RAHMADANI", nis: "22023138/0087854389", class: "XII DPIB 1", m1: 70.18, m2: 70.38 },
-                { name: "WIDYA FADILLA ALBADRI", nis: "22023139/0073200325", class: "XII DPIB 1", m1: 80.28, m2: 80.38 },
-                { name: "AGNA KHOIRUL NISA", nis: "22023203/0089204339", class: "XII DPIB 1", m1: 70.33, m2: 70.45 },
-                { name: "ALL SHELLA VIERRANITHA AGLISKA", nis: "22023206/0072541154", class: "XII DPIB 1", m1: 80.30, m2: 80.35 },
-                { name: "CITRA ASTI MUTIA", nis: "22023209/0073054892", class: "XII DPIB 1", m1: 80.50, m2: 80.40 },
-                { name: "DAFFA KHUSNUREZA", nis: "22023210/0082985824", class: "XII DPIB 1", m1: 80.00, m2: 80.00 },
-                { name: "DINI RAHMADANI", nis: "22023213/0095980885", class: "XII DPIB 1", m1: 70.20, m2: 70.43 },
-                { name: "EGI LISTIANTI", nis: "22023215/0089191971", class: "XII DPIB 1", m1: 70.48, m2: 70.48 },
-                { name: "FINKA INDAH ANGGRAINI", nis: "22023219/0083608068", class: "XII DPIB 1", m1: 70.30, m2: 70.43 },
-                { name: "HERLIZA AWANDA OCTARA", nis: "22023224/0083842516", class: "XII DPIB 1", m1: 70.28, m2: 70.33 },
-                { name: "KEYSHA ALLIFIA KHAIRUNISA", nis: "22023225/0074934465", class: "XII DPIB 1", m1: 80.30, m2: 80.35 },
-                { name: "M. PASYA FAUZI SOPIAN", nis: "22023226/0081899542", class: "XII DPIB 1", m1: 80.68, m2: 80.45 },
-                { name: "RADITYA FEBRIANZA RIZANTHA", nis: "22023231/0082468112", class: "XII DPIB 1", m1: 80.53, m2: 80.30 },
-                { name: "RAFFI DEBI ASMARA", nis: "22023232/0077194507", class: "XII DPIB 1", m1: 80.33, m2: 80.30 },
-                { name: "RENO ANDRE SAPUTRA", nis: "22023233/0089701085", class: "XII DPIB 1", m1: 70.35, m2: 70.28 },
-                { name: "REZA NURUL SAFITRI", nis: "22023234/0089109428", class: "XII DPIB 1", m1: 70.40, m2: 70.40 },
-                { name: "SAFIRA", nis: "22023236/0084431403", class: "XII DPIB 1", m1: 80.38, m2: 80.38 },
-                { name: "VIRGIAWAN LISTIANTO", nis: "22023237/0083019363", class: "XII DPIB 1", m1: 70.18, m2: 70.25 },
+            function showLoading(callback) {
+                loadingOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                    if(callback) callback();
+                }, 1000);
+            }
 
-                // XII DPIB 2
-                { name: "ADLY YOVI SAPUTRA", nis: "22023101/0088290596", class: "XII DPIB 2", m1: 20.00, m2: 30.00 },
-                { name: "ANDREA DWI FERLIANSYAH", nis: "22023104/0087071275", class: "XII DPIB 2", m1: 23.00, m2: 30.00 },
-                { name: "BAYHAQQI RAFLI", nis: "22023107/0078734623", class: "XII DPIB 2", m1: 80.30, m2: 80.35 },
-                { name: "BAYU CATUR WIJANARKO", nis: "22023108/0083654057", class: "XII DPIB 2", m1: 80.48, m2: 80.28 },
-                { name: "GALANG SATRIA PUTRA", nis: "22023114/0085160741", class: "XII DPIB 2", m1: 80.28, m2: 80.33 },
-                { name: "IQBAL FERDIANSYAH", nis: "22023116/0088369809", class: "XII DPIB 2", m1: 70.48, m2: 70.50 },
-                { name: "LUCKY HERMAWAN", nis: "22023119/3083272285", class: "XII DPIB 2", m1: 70.23, m2: 70.35 },
-                { name: "MAULANA ABIYYU FAQIH", nis: "22023120/0081877863", class: "XII DPIB 2", m1: 80.38, m2: 80.35 },
-                { name: "MUHAMMAD FANI PRAJA MANDALA", nis: "22023122/0084105413", class: "XII DPIB 2", m1: 80.35, m2: 80.40 },
-                { name: "MUHAMMAD RAIHAN WIRAYUDA", nis: "22023124/0086693650", class: "XII DPIB 2", m1: 80.33, m2: 80.33 },
-                { name: "MUHAMMAD RISKI SYAPUTRA", nis: "22023125/0082401539", class: "XII DPIB 2", m1: 80.23, m2: 80.43 },
-                { name: "NABILA", nis: "22023127/0082750372", class: "XII DPIB 2", m1: 70.28, m2: 70.25 },
-                { name: "NASYA RAHMAWATI", nis: "22023129/0089443771", class: "XII DPIB 2", m1: 70.23, m2: 70.30 },
-                { name: "NESYA KURNIA SARI", nis: "22023131/0084486038", class: "XII DPIB 2", m1: 70.28, m2: 70.33 },
-                { name: "RAMADHAN ERLANG KHADAFI", nis: "22023134/0078955656", class: "XII DPIB 2", m1: 23.00, m2: 35.00 },
-                { name: "REVAN SEBASTIAN BELANDRI", nis: "22023135/0078456742", class: "XII DPIB 2", m1: 50.00, m2: 28.00 },
-                { name: "SISKA ANGGRAINI", nis: "22023137/0071319839", class: "XII DPIB 2", m1: 25.00, m2: 30.00 },
-                { name: "ADIKA ANANTA RAMLI", nis: "22023201/0078720770", class: "XII DPIB 2", m1: 28.00, m2: 28.00 },
-                { name: "AGAM PRASETIA JAYA", nis: "22023202/0084100084", class: "XII DPIB 2", m1: 25.00, m2: 30.00 },
-                { name: "ALIF DWIKUNCORO", nis: "22023204/0089097951", class: "XII DPIB 2", m1: 35.00, m2: 33.00 },
-                { name: "ALIFIA AULIA AMANDA", nis: "22023205/0084413064", class: "XII DPIB 2", m1: 80.33, m2: 80.33 },
-                { name: "ARIA AGUNG PRASETIO", nis: "22023208/0084859937", class: "XII DPIB 2", m1: 70.30, m2: 70.38 },
-                { name: "DIMAS MUHAMMAD AFRIZAL", nis: "22023212/0056479390", class: "XII DPIB 2", m1: 40.00, m2: 30.00 },
-                { name: "DUWI SANTIKA", nis: "22023214/0077380719", class: "XII DPIB 2", m1: 70.45, m2: 30.00 },
-                { name: "ESTER ROMAULI SIMATUPANG", nis: "22023216/0084949574", class: "XII DPIB 2", m1: 80.28, m2: 80.28 },
-                { name: "FIBRI LYIANA", nis: "22023218/0083080124", class: "XII DPIB 2", m1: 80.30, m2: 80.38 },
-                { name: "GALANG SAPUTRA", nis: "22023220/0084215750", class: "XII DPIB 2", m1: 20.00, m2: 30.00 },
-                { name: "GLEND ANDIKA PRATAMA", nis: "22023221/0074612056", class: "XII DPIB 2", m1: 80.28, m2: 80.23 },
-                { name: "GUSTIS ONA ZULYAN PRATAMA", nis: "22023222/0082239579", class: "XII DPIB 2", m1: 15.00, m2: 13.00 },
-                { name: "HAYDEN RIO SAPUTRA", nis: "22023223/0073266934", class: "XII DPIB 2", m1: 70.25, m2: 70.28 },
-                { name: "M.ARIF ALDO MAULANA", nis: "22023227/0065118539", class: "XII DPIB 2", m1: 70.00, m2: 70.00 },
-                { name: "NOVITA SARI", nis: "22023229/0087031465", class: "XII DPIB 2", m1: 13.00, m2: 38.00 },
-                { name: "PIRMANSYAH", nis: "22023230/0083863962", class: "XII DPIB 2", m1: 80.25, m2: 80.33 },
-                { name: "ROMLI AFFANDI", nis: "22023235/0083121588", class: "XII DPIB 2", m1: 69.30, m2: 69.30 },
-                { name: "YUNITA AGUSTINA", nis: "22023239/0085271235", class: "XII DPIB 2", m1: 80.25, m2: 80.30 },
+            function showSection(targetSection, pushToHistory = true) {
+                allSections.forEach(s => s.classList.add('hidden'));
+                targetSection.classList.remove('hidden');
+                if (pushToHistory) history.pushState({ sectionId: targetSection.id }, "", "");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
 
-                // XII TKP 1
-                { name: "AHMAD HENGKI PRATAMA", nis: "32023101/0071476755", class: "XII TKP 1", m1: 40.00, m2: 43.00 },
-                { name: "ANDIRA AKBAR", nis: "32023102/0071894622", class: "XII TKP 1", m1: 33.00, m2: 33.00 },
-                { name: "ANGEL SAPUTRI", nis: "32023103/0086355497", class: "XII TKP 1", m1: 23.00, m2: 33.00 },
-                { name: "ARDIANSAH", nis: "32023104/0065181513", class: "XII TKP 1", m1: 13.00, m2: 20.00 },
-                { name: "ARKEN ARDIONO PUTRA", nis: "32023106/0075105305", class: "XII TKP 1", m1: 20.00, m2: 30.00 },
-                { name: "ASLAM AMINUDIN", nis: "32023107/0064184775", class: "XII TKP 1", m1: 15.00, m2: 25.00 },
-                { name: "BUNGA HARUM BAHAGIA", nis: "32023108/0084891389", class: "XII TKP 1", m1: 80.33, m2: 80.33 },
-                { name: "CHARRIZA ARTANTRI", nis: "32023109/0083453143", class: "XII TKP 1", m1: 23.00, m2: 13.00 },
-                { name: "CHAYRA SELVAGEOVANISA", nis: "32023110/0089315050", class: "XII TKP 1", m1: 80.25, m2: 80.30 },
-                { name: "DEO ADI PRATOPO", nis: "32023112/0087438048", class: "XII TKP 1", m1: 80.30, m2: 80.33 },
-                { name: "DEVA ARDI PRATAMA", nis: "32023113/0086269549", class: "XII TKP 1", m1: 13.00, m2: 23.00 },
-                { name: "FATDIL PRATAMA", nis: "32023115/0082567935", class: "XII TKP 1", m1: 30.00, m2: 20.00 },
-                { name: "FHAREL MARCO ERLANGGA", nis: "32023116/0086274959", class: "XII TKP 1", m1: 18.00, m2: 30.00 },
-                { name: "GIGIH SEPTAYOGI", nis: "32023117/0079280513", class: "XII TKP 1", m1: 80.25, m2: 80.38 },
-                { name: "HENDRO ARDIYANTO", nis: "32023118/0075059980", class: "XII TKP 1", m1: 33.00, m2: 38.00 },
-                { name: "IQBAL AL FARISKY", nis: "32023119/0089064299", class: "XII TKP 1", m1: 28.00, m2: 18.00 },
-                { name: "M. FAJAR RAMADHAN", nis: "32023121/0071298096", class: "XII TKP 1", m1: 25.00, m2: 33.00 },
-                { name: "MELZA", nis: "32023122/0083332511", class: "XII TKP 1", m1: 20.00, m2: 38.00 },
-                { name: "MOH. ALI JA'FAR. HSB", nis: "32023123/3072775920", class: "XII TKP 1", m1: 20.00, m2: 23.00 },
-                { name: "MUHAMAD MULISOM", nis: "32023124/0077566335", class: "XII TKP 1", m1: 80.38, m2: 80.23 },
-                { name: "MUHAMMAD FAAKHRI", nis: "32023125/0086826362", class: "XII TKP 1", m1: 13.00, m2: 40.00 },
-                { name: "M. SAKHA PERMANA RIANTO", nis: "32023126/0089980652", class: "XII TKP 1", m1: 20.00, m2: 33.00 },
-                { name: "NADIA SAFIRA", nis: "32023127/0087362932", class: "XII TKP 1", m1: 28.00, m2: 23.00 },
-                { name: "REHAN DANU SAPUTRA", nis: "32023128/0086669882", class: "XII TKP 1", m1: 13.00, m2: 23.00 },
-                { name: "REHAN SURYA DINATHA", nis: "32023129/0076277446", class: "XII TKP 1", m1: 20.00, m2: 25.00 },
-                { name: "RIAN SAPUTRA", nis: "32023130/0079847648", class: "XII TKP 1", m1: 10.00, m2: 18.00 },
-                { name: "RIFQI ZAIN IDRAWAN", nis: "32023131/0089328528", class: "XII TKP 1", m1: 28.00, m2: 38.00 },
-                { name: "ROFIQ FAIZAR", nis: "32023132/0089823698", class: "XII TKP 1", m1: 90.85, m2: 20.00 },
-                { name: "RYCKO SAPUTRA PRATAMA", nis: "32023133/0076292712", class: "XII TKP 1", m1: 80.75, m2: 25.00 },
-                { name: "SATRIO BAGAS OBRYAN PRASETYO", nis: "32023134/0082071152", class: "XII TKP 1", m1: 58.00, m2: 58.00 },
-                { name: "SUCI RAMADANI", nis: "32023135/0087072251", class: "XII TKP 1", m1: 80.23, m2: 80.30 },
-                { name: "TRI BAGUS PRASETIYO", nis: "32023136/0086815753", class: "XII TKP 1", m1: 20.00, m2: 25.00 },
-                { name: "WILDAN WARDIANTO", nis: "32023137/0062353250", class: "XII TKP 1", m1: 38.00, m2: 23.00 },
-                { name: "YELSA SINTIA BELA", nis: "32023138/0089607211", class: "XII TKP 1", m1: 80.23, m2: 80.45 },
-                { name: "ZAENAL ABIDIN", nis: "32023139/0067873144", class: "XII TKP 1", m1: 25.00, m2: 5.00 },
+            history.replaceState({ sectionId: 'introSection' }, "", "");
+            window.onpopstate = (e) => {
+                if (e.state?.sectionId) showSection(document.getElementById(e.state.sectionId), false);
+            };
 
-                // XII TKP 2
-                { name: "ABI RAHMAN RIPAI", nis: "32023201/0055230661", class: "XII TKP 2", m1: 8.00, m2: 20.00 },
-                { name: "ADI PURNOMO", nis: "32023203/0073472255", class: "XII TKP 2", m1: 80.33, m2: 80.18 },
-                { name: "ADYTIA BAYU ANGGARA", nis: "32023204/0077115870", class: "XII TKP 2", m1: 80.38, m2: 80.25 },
-                { name: "AHMAD HENDRI WIJAYA", nis: "32023205/0083807316", class: "XII TKP 2", m1: 20.00, m2: 20.00 },
-                { name: "ALFA RISKI WIRALDO PUTRA", nis: "32023207/0084852261", class: "XII TKP 2", m1: 23.00, m2: 23.00 },
-                { name: "AMANDA FIKAYANI SARI", nis: "32023208/0086857915", class: "XII TKP 2", m1: 80.40, m2: 80.48 },
-                { name: "ANGGA YUDA PRATAMA", nis: "32023209/0074534755", class: "XII TKP 2", m1: 80.40, m2: 80.45 },
-                { name: "BAGUS ARDI PRAMUDYA", nis: "32023210/0077275449", class: "XII TKP 2", m1: 80.18, m2: 80.15 },
-                { name: "DAMAR TRI RAHAYU", nis: "32023212/0067595475", class: "XII TKP 2", m1: 80.15, m2: 80.30 },
-                { name: "DAVA ADITYA NUGRAHA", nis: "32023213/0083742057", class: "XII TKP 2", m1: 28.00, m2: 33.00 },
-                { name: "DWI SAPUTRA", nis: "32023214/0085770086", class: "XII TKP 2", m1: 20.00, m2: 23.00 },
-                { name: "ERWIN MUDAFA", nis: "32023215/0073842812", class: "XII TKP 2", m1: 25.00, m2: 18.00 },
-                { name: "FAHRI SETIAWAN", nis: "32023216/0089273524", class: "XII TKP 2", m1: 80.20, m2: 80.28 },
-                { name: "FAIRUZ YUSTINO", nis: "32023217/0075913628", class: "XII TKP 2", m1: 40.00, m2: 28.00 },
-                { name: "FATIMAH DWI AZZAHRA", nis: "32023218/0078225724", class: "XII TKP 2", m1: 80.23, m2: 80.30 },
-                { name: "FIQI ALBUQORI", nis: "32023219/0086491916", class: "XII TKP 2", m1: 30.00, m2: 35.00 },
-                { name: "IRFAN MAULANA", nis: "32023221/0088455807", class: "XII TKP 2", m1: 80.25, m2: 80.35 },
-                { name: "JAINAL MAHESA SAPUTRA", nis: "32023222/0083476544", class: "XII TKP 2", m1: 80.20, m2: 80.20 },
-                { name: "JULIA ANGGRAINI", nis: "32023223/0087721927", class: "XII TKP 2", m1: 28.00, m2: 43.00 },
-                { name: "MOZZA PARAMITHA", nis: "32023225/0074240713", class: "XII TKP 2", m1: 80.38, m2: 80.30 },
-                { name: "MUHAMAD DZIKRON AZIDANE", nis: "32023226/0061353094", class: "XII TKP 2", m1: 80.18, m2: 80.18 },
-                { name: "MUHAMMAD FADLI", nis: "32023227/0088085341", class: "XII TKP 2", m1: 90.75, m2: 90.80 },
-                { name: "NIA SAPUTRI", nis: "32023228/0089542175", class: "XII TKP 2", m1: 80.28, m2: 80.33 },
-                { name: "RENDI MUHAMMAD ERLANGGA", nis: "32023230/0063946349", class: "XII TKP 2", m1: 15.00, m2: 30.00 },
-                { name: "REZA AL BUKHARI", nis: "32023231/0084107408", class: "XII TKP 2", m1: 30.00, m2: 20.00 },
-                { name: "RIAN ELFENDI", nis: "32023232/0051590673", class: "XII TKP 2", m1: 8.00, m2: 20.00 },
-                { name: "RIPANDA PRATAMA", nis: "32023233/0081771409", class: "XII TKP 2", m1: 80.13, m2: 80.33 },
-                { name: "SONYA ELFADILLAH", nis: "32023235/0081101359", class: "XII TKP 2", m1: 80.28, m2: 80.25 },
-                { name: "VERONIKA ELI SETIOWATI", nis: "32023236/0084028102", class: "XII TKP 2", m1: 80.30, m2: 80.38 },
-                { name: "YOGA ANTAMA SEGALA", nis: "32023237/0087872031", class: "XII TKP 2", m1: 80.28, m2: 80.30 }
+// DATA MASTER
+const rawData = [
+
+    // XII DPIB 1
+    { name: "AGUS MAULANA IKHSAN", nis: "22023102/0074793626", class: "XII DPIB 1", m1: 80.48, m2: 80.50, m3: 75 },
+    { name: "APRILIA DWI LESTARI", nis: "22023105/0088211452", class: "XII DPIB 1", m1: 70.28, m2: 70.28, m3: 57.5 },
+    { name: "AZAHRA ANISA", nis: "22023106/0086235600", class: "XII DPIB 1", m1: 80.28, m2: 80.30, m3: 60 },
+    { name: "CAHAYA WULANDARI", nis: "22023109/0084230844", class: "XII DPIB 1", m1: 70.35, m2: 70.43, m3: 65 },
+    { name: "CLAUDIA DHIZA SHEZA MALIKA", nis: "22023110/0088427734", class: "XII DPIB 1", m1: 70.48, m2: 70.48, m3: 72.5 },
+    { name: "DAMAR DWI BIMANDIKA", nis: "22023111/0073288475", class: "XII DPIB 1", m1: 80.00, m2: 80.00, m3: 52.5 },
+    { name: "DUWI NOFI WULANDARI", nis: "22023112/0079570352", class: "XII DPIB 1", m1: 70.48, m2: 70.30, m3: 67.5 },
+    { name: "LARASATI CAHYANING PUTRI HERNADI", nis: "22023117/0069900554", class: "XII DPIB 1", m1: 80.48, m2: 80.28, m3: 57.5 },
+    { name: "MUHAMAD LUTFI PRATAMA", nis: "22023121/0084239721", class: "XII DPIB 1", m1: 70.30, m2: 70.18, m3: 32.5 },
+    { name: "MUHAMMAD IHCAN ILHAM", nis: "22023123/0084362250", class: "XII DPIB 1", m1: 55.00, m2: 50.00, m3: 75 },
+    { name: "MUHAMMAD RIZKY", nis: "22023126/3079126396", class: "XII DPIB 1", m1: 80.35, m2: 80.35, m3: 70 },
+    { name: "NADIA NURUL AFIFA", nis: "22023128/0073048466", class: "XII DPIB 1", m1: 80.38, m2: 80.38, m3: 55 },
+    { name: "NAWANG AUFA QUROTA AKYUN", nis: "22023130/0079268615", class: "XII DPIB 1", m1: 70.20, m2: 80.45, m3: 60 },
+    { name: "QURROTA A'YUN", nis: "22023132/0089002436", class: "XII DPIB 1", m1: 80.58, m2: 80.38, m3: 65 },
+    { name: "RAIHAN HAKIM", nis: "22023133/0078666338", class: "XII DPIB 1", m1: 80.35, m2: 80.38, m3: 62.5 },
+    { name: "WANTI RAHMADANI", nis: "22023138/0087854389", class: "XII DPIB 1", m1: 70.18, m2: 70.38, m3: 55 },
+    { name: "WIDYA FADILLA ALBADRI", nis: "22023139/0073200325", class: "XII DPIB 1", m1: 80.28, m2: 80.38, m3: 75 },
+    { name: "AGNA KHOIRUL NISA", nis: "22023203/0089204339", class: "XII DPIB 1", m1: 70.33, m2: 70.45, m3: 62.5 },
+    { name: "ALL SHELLA VIERRANITHA AGLISKA", nis: "22023206/0072541154", class: "XII DPIB 1", m1: 80.30, m2: 80.35, m3: 52.5 },
+    { name: "CITRA ASTI MUTIA", nis: "22023209/0073054892", class: "XII DPIB 1", m1: 80.50, m2: 80.40, m3: 57.5 },
+    { name: "DAFFA KHUSNUREZA", nis: "22023210/0082985824", class: "XII DPIB 1", m1: 80.00, m2: 80.00, m3: 65 },
+    { name: "DINI RAHMADANI", nis: "22023213/0095980885", class: "XII DPIB 1", m1: 70.20, m2: 70.43, m3: 62.5 },
+    { name: "EGI LISTIANTI", nis: "22023215/0089191971", class: "XII DPIB 1", m1: 70.48, m2: 70.48, m3: 62.5 },
+    { name: "FINKA INDAH ANGGRAINI", nis: "22023219/0083608068", class: "XII DPIB 1", m1: 70.30, m2: 70.43, m3: 67.5 },
+    { name: "HERLIZA AWANDA OCTARA", nis: "22023224/0083842516", class: "XII DPIB 1", m1: 70.28, m2: 70.33, m3: 62.5 },
+    { name: "KEYSHA ALLIFIA KHAIRUNISA", nis: "22023225/0074934465", class: "XII DPIB 1", m1: 80.30, m2: 80.35, m3: 67.5 },
+    { name: "M. PASYA FAUZI SOPIAN", nis: "22023226/0081899542", class: "XII DPIB 1", m1: 80.68, m2: 80.45, m3: 67.5 },
+    { name: "RADITYA FEBRIANZA RIZANTHA", nis: "22023231/0082468112", class: "XII DPIB 1", m1: 80.53, m2: 80.30, m3: 52.5 },
+    { name: "RAFFI DEBI ASMARA", nis: "22023232/0077194507", class: "XII DPIB 1", m1: 80.33, m2: 80.30, m3: 10 },
+    { name: "RENO ANDRE SAPUTRA", nis: "22023233/0089701085", class: "XII DPIB 1", m1: 70.35, m2: 70.28, m3: 72.5 },
+    { name: "REZA NURUL SAFITRI", nis: "22023234/0089109428", class: "XII DPIB 1", m1: 70.40, m2: 70.40, m3: 65 },
+    { name: "SAFIRA", nis: "22023236/0084431403", class: "XII DPIB 1", m1: 80.38, m2: 80.38, m3: 65 },
+    { name: "VIRGIAWAN LISTIANTO", nis: "22023237/0083019363", class: "XII DPIB 1", m1: 70.18, m2: 70.25, m3: 50 },
+
+    // XII DPIB 2
+    { name: "ADLY YOVI SAPUTRA", nis: "22023101/0088290596", class: "XII DPIB 2", m1: 20, m2: 30, m3: 27.5 },
+    { name: "ANDREA DWI FERLIANSYAH", nis: "22023104/0087071275", class: "XII DPIB 2", m1: 23, m2: 30, m3: 50 },
+    { name: "BAYHAQQI RAFLI", nis: "22023107/0078734623", class: "XII DPIB 2", m1: 80.30, m2: 80.35, m3: 22.5 },
+    { name: "BAYU CATUR WIJANARKO", nis: "22023108/0083654057", class: "XII DPIB 2", m1: 80.48, m2: 80.28, m3: 77.5 },
+    { name: "GALANG SATRIA PUTRA", nis: "22023114/0085160741", class: "XII DPIB 2", m1: 80.28, m2: 80.33, m3: 55 },
+    { name: "IQBAL FERDIANSYAH", nis: "22023116/0088369809", class: "XII DPIB 2", m1: 70.48, m2: 70.50, m3: 65 },
+    { name: "LUCKY HERMAWAN", nis: "22023119/3083272285", class: "XII DPIB 2", m1: 70.23, m2: 70.35, m3: 47.5 },
+    { name: "MAULANA ABIYYU FAQIH", nis: "22023120/0081877863", class: "XII DPIB 2", m1: 80.38, m2: 80.35, m3: 37.5 },
+    { name: "MUHAMMAD FANI PRAJA MANDALA", nis: "22023122/0084105413", class: "XII DPIB 2", m1: 80.35, m2: 80.40, m3: 72.5 },
+    { name: "MUHAMMAD RAIHAN WIRAYUDA", nis: "22023124/0086693650", class: "XII DPIB 2", m1: 80.33, m2: 80.33, m3: 57.5 },
+    { name: "MUHAMMAD RISKI SYAPUTRA", nis: "22023125/0082401539", class: "XII DPIB 2", m1: 80.23, m2: 80.43, m3: 30 },
+    { name: "NABILA", nis: "22023127/0082750372", class: "XII DPIB 2", m1: 70.28, m2: 70.25, m3: 47.5 },
+    { name: "NASYA RAHMAWATI", nis: "22023129/0089443771", class: "XII DPIB 2", m1: 70.23, m2: 70.30, m3: 65 },
+    { name: "NESYA KURNIA SARI", nis: "22023131/0084486038", class: "XII DPIB 2", m1: 70.28, m2: 70.33, m3: 72.5 },
+    { name: "RAMADHAN ERLANG KHADAFI", nis: "22023134/0078955656", class: "XII DPIB 2", m1: 23, m2: 35, m3: 47.5 },
+    { name: "REVAN SEBASTIAN BELANDRI", nis: "22023135/0078456742", class: "XII DPIB 2", m1: 50, m2: 28, m3: 57.5 },
+    { name: "SISKA ANGGRAINI", nis: "22023137/0071319839", class: "XII DPIB 2", m1: 25, m2: 30, m3: 47.5 },
+    { name: "ADIKA ANANTA RAMLI", nis: "22023201/0078720770", class: "XII DPIB 2", m1: 28, m2: 28, m3: 50 },
+    { name: "AGAM PRASETIA JAYA", nis: "22023202/0084100084", class: "XII DPIB 2", m1: 25, m2: 30, m3: 30 },
+    { name: "ALIF DWIKUNCORO", nis: "22023204/0089097951", class: "XII DPIB 2", m1: 35, m2: 33, m3: 60 },
+    { name: "ALIFIA AULIA AMANDA", nis: "22023205/0084413064", class: "XII DPIB 2", m1: 80.33, m2: 80.33, m3: 62.5 },
+    { name: "ARIA AGUNG PRASETIO", nis: "22023208/0084859937", class: "XII DPIB 2", m1: 70.3, m2: 70.38, m3: 57.5 },
+    { name: "DIMAS MUHAMMAD AFRIZAL", nis: "22023212/0056479390", class: "XII DPIB 2", m1: 40, m2: 30, m3: 42.5 },
+    { name: "DUWI SANTIKA", nis: "22023214/0077380719", class: "XII DPIB 2", m1: 70.45, m2: 30, m3: 45 },
+    { name: "ESTER ROMAULI SIMATUPANG", nis: "22023216/0084949574", class: "XII DPIB 2", m1: 80.28, m2: 80.28, m3: 65 },
+    { name: "FIBRI LYIANA", nis: "22023218/0083080124", class: "XII DPIB 2", m1: 80.30, m2: 80.38, m3: 62.5 },
+    { name: "GALANG SAPUTRA", nis: "22023220/0084215750", class: "XII DPIB 2", m1: 20, m2: 30, m3: 52.5 },
+    { name: "GLEND ANDIKA PRATAMA", nis: "22023221/0074612056", class: "XII DPIB 2", m1: 80.28, m2: 80.23, m3: 50 },
+    { name: "GUSTIS ONA ZULYAN PRATAMA", nis: "22023222/0082239579", class: "XII DPIB 2", m1: 15, m2: 13, m3: 27.5 },
+    { name: "HAYDEN RIO SAPUTRA", nis: "22023223/0073266934", class: "XII DPIB 2", m1: 70.25, m2: 70.28, m3: 72.5 },
+    { name: "M.ARIF ALDO MAULANA", nis: "22023227/0065118539", class: "XII DPIB 2", m1: 70, m2: 70, m3: 25 },
+    { name: "NOVITA SARI", nis: "22023229/0087031465", class: "XII DPIB 2", m1: 13, m2: 38, m3: 47.5 },
+    { name: "PIRMANSYAH", nis: "22023230/0083863962", class: "XII DPIB 2", m1: 80.25, m2: 80.33, m3: 17.5 },
+    { name: "ROMLI AFFANDI", nis: "22023235/0083121588", class: "XII DPIB 2", m1: 69.3, m2: 69.3, m3: 57.5 },
+    { name: "YUNITA AGUSTINA", nis: "22023239/0085271235", class: "XII DPIB 2", m1: 80.25, m2: 80.30, m3: 32.5 },
+
+    // XII TKP 1
+    { name: "AHMAD HENGKI PRATAMA", nis: "32023101/0071476755", class: "XII TKP 1", m1: 40, m2: 43, m3: 45 },
+    { name: "ANDIRA AKBAR", nis: "32023102/0071894622", class: "XII TKP 1", m1: 33, m2: 33, m3: 50 },
+    { name: "ANGEL SAPUTRI", nis: "32023103/0086355497", class: "XII TKP 1", m1: 23, m2: 33, m3: 50 },
+    { name: "ARDIANSAH", nis: "32023104/0065181513", class: "XII TKP 1", m1: 13, m2: 20, m3: 40 },
+    { name: "ARKEN ARDIONO PUTRA", nis: "32023106/0075105305", class: "XII TKP 1", m1: 20, m2: 30, m3: 55 },
+    { name: "ASLAM AMINUDIN", nis: "32023107/0064184775", class: "XII TKP 1", m1: 15, m2: 25, m3: 32.5 },
+    { name: "BUNGA HARUM BAHAGIA", nis: "32023108/0084891389", class: "XII TKP 1", m1: 80.33, m2: 80.33, m3: 57.5 },
+    { name: "CHARRIZA ARTANTRI", nis: "32023109/0083453143", class: "XII TKP 1", m1: 23, m2: 13, m3: 47.5 },
+    { name: "CHAYRA SELVAGEOVANISA", nis: "32023110/0089315050", class: "XII TKP 1", m1: 80.25, m2: 80.30, m3: 40 },
+    { name: "DEO ADI PRATOPO", nis: "32023112/0087438048", class: "XII TKP 1", m1: 80.3, m2: 80.33, m3: 40 },
+    { name: "DEVA ARDI PRATAMA", nis: "32023113/0086269549", class: "XII TKP 1", m1: 13, m2: 23, m3: 55 },
+    { name: "FATDIL PRATAMA", nis: "32023115/0082567935", class: "XII TKP 1", m1: 30, m2: 20, m3: 50 },
+    { name: "FHAREL MARCO ERLANGGA", nis: "32023116/0086274959", class: "XII TKP 1", m1: 18, m2: 30, m3: 62.5 },
+    { name: "GIGIH SEPTAYOGI", nis: "32023117/0079280513", class: "XII TKP 1", m1: 80.25, m2: 80.38, m3: 57.5 },
+    { name: "HENDRO ARDIYANTO", nis: "32023118/0075059980", class: "XII TKP 1", m1: 33, m2: 38, m3: 57.5 },
+    { name: "IQBAL AL FARISKY", nis: "32023119/0089064299", class: "XII TKP 1", m1: 28, m2: 18, m3: 32.5 },
+    { name: "M. FAJAR RAMADHAN", nis: "32023121/0071298096", class: "XII TKP 1", m1: 25, m2: 33, m3: 50 },
+    { name: "MELZA", nis: "32023122/0083332511", class: "XII TKP 1", m1: 20, m2: 38, m3: 47.5 },
+    { name: "MOH. ALI JA'FAR. HSB", nis: "32023123/3072775920", class: "XII TKP 1", m1: 20, m2: 23, m3: 45 },
+    { name: "MUHAMAD MULISOM", nis: "32023124/0077566335", class: "XII TKP 1", m1: 80.38, m2: 80.23, m3: 12.5 },
+    { name: "MUHAMMAD FAAKHRI", nis: "32023125/0086826362", class: "XII TKP 1", m1: 13, m2: 40, m3: 65 },
+    { name: "M. SAKHA PERMANA RIANTO", nis: "32023126/0089980652", class: "XII TKP 1", m1: 20, m2: 33, m3: 42.5 },
+    { name: "NADIA SAFIRA", nis: "32023127/0087362932", class: "XII TKP 1", m1: 28, m2: 23, m3: 57.5 },
+    { name: "REHAN DANU SAPUTRA", nis: "32023128/0086669882", class: "XII TKP 1", m1: 13, m2: 23, m3: 42.5 },
+    { name: "REHAN SURYA DINATHA", nis: "32023129/0076277446", class: "XII TKP 1", m1: 20, m2: 25, m3: 72.5 },
+    { name: "RIAN SAPUTRA", nis: "32023130/0079847648", class: "XII TKP 1", m1: 10, m2: 18, m3: 22.5 },
+    { name: "RIFQI ZAIN IDRAWAN", nis: "32023131/0089328528", class: "XII TKP 1", m1: 28, m2: 38, m3: 17.5 },
+    { name: "ROFIQ FAIZAR", nis: "32023132/0089823698", class: "XII TKP 1", m1: 90.85, m2: 20, m3: 17.5 },
+    { name: "RYCKO SAPUTRA PRATAMA", nis: "32023133/0076292712", class: "XII TKP 1", m1: 80.75, m2: 25, m3: 20 },
+    { name: "SATRIO BAGAS OBRYAN PRASETYO", nis: "32023134/0082071152", class: "XII TKP 1", m1: 58, m2: 58, m3: 55 },
+    { name: "SUCI RAMADANI", nis: "32023135/0087072251", class: "XII TKP 1", m1: 80.23, m2: 80.30, m3: 37.5 },
+    { name: "TRI BAGUS PRASETIYO", nis: "32023136/0086815753", class: "XII TKP 1", m1: 20, m2: 25, m3: 40 },
+    { name: "WILDAN WARDIANTO", nis: "32023137/0062353250", class: "XII TKP 1", m1: 38, m2: 23, m3: 35 },
+    { name: "YELSA SINTIA BELA", nis: "32023138/0089607211", class: "XII TKP 1", m1: 80.23, m2: 80.45, m3: 65 },
+    { name: "ZAENAL ABIDIN", nis: "32023139/0067873144", class: "XII TKP 1", m1: 25, m2: 5, m3: 25 },
+
+    // XII TKP 2
+    { name: "ABI RAHMAN RIPAI", nis: "32023201/0055230661", class: "XII TKP 2", m1: 8, m2: 20, m3: 22.5 },
+    { name: "ADI PURNOMO", nis: "32023203/0073472255", class: "XII TKP 2", m1: 80.33, m2: 80.18, m3: 32.5 },
+    { name: "ADYTIA BAYU ANGGARA", nis: "32023204/0077115870", class: "XII TKP 2", m1: 80.38, m2: 80.25, m3: 50 },
+    { name: "AHMAD HENDRI WIJAYA", nis: "32023205/0083807316", class: "XII TKP 2", m1: 20, m2: 20, m3: 25 },
+    { name: "ALFA RISKI WIRALDO PUTRA", nis: "32023207/0084852261", class: "XII TKP 2", m1: 23, m2: 23, m3: 40 },
+    { name: "AMANDA FIKAYANI SARI", nis: "32023208/0086857915", class: "XII TKP 2", m1: 80.40, m2: 80.48, m3: 55 },
+    { name: "ANGGA YUDA PRATAMA", nis: "32023209/0074534755", class: "XII TKP 2", m1: 80.40, m2: 80.45, m3: 70 },
+    { name: "BAGUS ARDI PRAMUDYA", nis: "32023210/0077275449", class: "XII TKP 2", m1: 80.18, m2: 80.15, m3: 60 },
+    { name: "DAMAR TRI RAHAYU", nis: "32023212/0067595475", class: "XII TKP 2", m1: 80.15, m2: 80.30, m3: 45 },
+    { name: "DAVA ADITYA NUGRAHA", nis: "32023213/0083742057", class: "XII TKP 2", m1: 28, m2: 33, m3: 15 },
+    { name: "DWI SAPUTRA", nis: "32023214/0085770086", class: "XII TKP 2", m1: 20, m2: 23, m3: 52.5 },
+    { name: "ERWIN MUDAFA", nis: "32023215/0073842812", class: "XII TKP 2", m1: 25, m2: 18, m3: 30 },
+    { name: "FAHRI SETIAWAN", nis: "32023216/0089273524", class: "XII TKP 2", m1: 80.20, m2: 80.28, m3: 60 },
+    { name: "FAIRUZ YUSTINO", nis: "32023217/0075913628", class: "XII TKP 2", m1: 40, m2: 28, m3: 65 },
+    { name: "FATIMAH DWI AZZAHRA", nis: "32023218/0078225724", class: "XII TKP 2", m1: 80.23, m2: 80.30, m3: 55 },
+    { name: "FIQI ALBUQORI", nis: "32023219/0086491916", class: "XII TKP 2", m1: 30, m2: 35, m3: 67.5 },
+    { name: "IRFAN MAULANA", nis: "32023221/0088455807", class: "XII TKP 2", m1: 80.25, m2: 80.35, m3: 52.5 },
+    { name: "JAINAL MAHESA SAPUTRA", nis: "32023222/0083476544", class: "XII TKP 2", m1: 80.20, m2: 80.20, m3: 32.5 },
+    { name: "JULIA ANGGRAINI", nis: "32023223/0087721927", class: "XII TKP 2", m1: 28, m2: 43, m3: 70 },
+    { name: "MOZZA PARAMITHA", nis: "32023225/0074240713", class: "XII TKP 2", m1: 80.38, m2: 80.30, m3: 55 },
+    { name: "MUHAMAD DZIKRON AZIDANE", nis: "32023226/0061353094", class: "XII TKP 2", m1: 80.18, m2: 80.18, m3: 57.5 },
+    { name: "MUHAMMAD FADLI", nis: "32023227/0088085341", class: "XII TKP 2", m1: 90.75, m2: 90.80, m3: 92.5 },
+    { name: "NIA SAPUTRI", nis: "32023228/0089542175", class: "XII TKP 2", m1: 80.28, m2: 80.33, m3: 65 },
+    { name: "RENDI MUHAMMAD ERLANGGA", nis: "32023230/0063946349", class: "XII TKP 2", m1: 15, m2: 30, m3: 40 },
+    { name: "REZA AL BUKHARI", nis: "32023231/0084107408", class: "XII TKP 2", m1: 30, m2: 20, m3: 27.5 },
+    { name: "RIAN ELFENDI", nis: "32023232/0051590673", class: "XII TKP 2", m1: 8, m2: 20, m3: 32.5 },
+    { name: "RIPANDA PRATAMA", nis: "32023233/0081771409", class: "XII TKP 2", m1: 80.13, m2: 80.33, m3: 27.5 },
+    { name: "SONYA ELFADILLAH", nis: "32023235/0081101359", class: "XII TKP 2", m1: 80.28, m2: 80.25, m3: 52.5 },
+    { name: "VERONIKA ELI SETIOWATI", nis: "32023236/0084028102", class: "XII TKP 2", m1: 80.3, m2: 80.38, m3: 65 },
+    { name: "YOGA ANTAMA SEGALA", nis: "32023237/0087872031", class: "XII TKP 2", m1: 80.28, m2: 80.30, m3: 57.5 }
             ];
 
             masterStudentStatus = {};
             rawData.forEach(item => {
                 masterStudentStatus[item.name] = { 
-                    name: item.name,
-                    nis: item.nis,
-                    m1: item.m1, 
-                    m2: item.m2, 
-                    class: item.class 
+                    name: item.name, nis: item.nis, m1: item.m1, m2: item.m2, m3: item.m3 || 0, class: item.class 
                 };
             });
 
             function findStudentByNIS(inputVal) {
                 const search = inputVal.trim();
-                if (!search) return null;
-                
                 return Object.values(masterStudentStatus).find(s => {
-                    // Cek apakah input sama dengan NIS atau NISN (data dipisah tanda /)
                     const parts = s.nis.split('/');
                     return parts.some(p => p.trim() === search) || s.nis === search;
                 });
             }
 
-            function populateAdminStudentSelector() {
-                adminStudentSelector.innerHTML = '<option value="" disabled selected>-- Pilih Nama Siswa --</option>';
-                Object.keys(masterStudentStatus).sort().forEach(name => {
-                    const opt = document.createElement('option');
-                    opt.value = name;
-                    opt.textContent = name;
-                    adminStudentSelector.appendChild(opt);
-                });
-            }
-
-            function showSection(targetSection) {
-                [...sections, adminLoginSection, adminPanelSection].forEach(section => {
-                    if (section === targetSection) {
-                        section.classList.remove('hidden');
-                        section.classList.remove('opacity-0', 'translate-y-5');
-                    } else {
-                        section.classList.add('hidden');
-                        section.classList.add('opacity-0', 'translate-y-5');
-                    }
-                });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            // Logika Pencarian
-            searchNISButton.addEventListener('click', () => {
-                const val = inputNIS.value.trim();
-                const student = findStudentByNIS(val);
-                
-                if (student) {
-                    currentStudentFound = student;
-                    searchError.classList.add('hidden');
-                    
-                    displayName.textContent = student.name;
-                    displayNISFull.textContent = "NIS/NISN: " + student.nis;
-                    
-                    const parts = student.class.split(' ');
-                    displayClass.textContent = parts[0]; // Hasil: XII
-                    displayMajor.textContent = parts.slice(1).join(' '); // Hasil: DPIB 1 atau TKP 2
-                    
-                    foundStudentDisplay.classList.remove('hidden');
-                } else {
-                    currentStudentFound = null;
-                    searchError.classList.remove('hidden');
-                    foundStudentDisplay.classList.add('hidden');
-                }
-            });
-
-            function renderOverallStatusCard(studentName) {
-                const data = masterStudentStatus[studentName];
-                const m1Val = data.m1 || 0;
-                const m2Val = data.m2 || 0;
-
-                const cardHTML = `
-                    <div class="score-card p-6 sm:p-10 rounded-3xl shadow-2xl mx-auto w-full max-w-lg transition duration-500 border-2 border-yellow-400/30">
-                        <h5 class="text-xl font-bold text-yellow-400 uppercase tracking-widest mb-6 border-b border-white/10 pb-4">
-                            Draft Nilai Kejuruan
-                        </h5>
-                        
-                        <div class="space-y-8 text-left">
-                            <div class="flex flex-col">
-                                <div class="flex justify-between items-end mb-2">
-                                    <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">Dasar-dasar Program Keahlian</span>
-                                    <span class="text-2xl font-black text-white">${m1Val.toFixed(2)}</span>
-                                </div>
-                                <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                                    <div class="bg-blue-500 h-full transition-all duration-1000" style="width: ${m1Val}%"></div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col">
-                                <div class="flex justify-between items-end mb-2">
-                                    <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">Mata Pelajaran Pilihan</span>
-                                    <span class="text-2xl font-black text-white">${m2Val.toFixed(2)}</span>
-                                </div>
-                                <div class="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                                    <div class="bg-yellow-500 h-full transition-all duration-1000" style="width: ${m2Val}%"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-10 pt-6 border-t border-white/10">
-                            <p class="text-[10px] text-gray-400 italic">
-                                * Nilai di atas merupakan draft sementara untuk keperluan pengecekan ijazah.
-                            </p>
-                        </div>
-                    </div>
-                `;
-                statusCardContainer.innerHTML = cardHTML;
-            }
-
+            // Logic Controls
             checkButton.addEventListener('click', () => showSection(identitySection));
             
-            backButtonFromIdentity.addEventListener('click', () => {
-                showSection(introSection);
-                inputNIS.value = "";
-                foundStudentDisplay.classList.add('hidden');
-                searchError.classList.add('hidden');
-                currentStudentFound = null;
-            });
+            document.getElementById('searchNISButton').addEventListener('click', () => {
+                const val = document.getElementById('inputNIS').value.trim();
+                const student = findStudentByNIS(val);
+                const error = document.getElementById('searchError');
 
-            identityForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                if (currentStudentFound) {
-                    selectedStudentName.textContent = currentStudentFound.name;
-                    selectedStudentNIS.textContent = currentStudentFound.nis;
-                    selectedClassMajor.textContent = currentStudentFound.class;
-                    renderOverallStatusCard(currentStudentFound.name);
-                    showSection(resultSection);
-                }
-            });
-
-            backButtonFromResult.addEventListener('click', () => showSection(identitySection));
-
-            adminLoginLink.addEventListener('click', () => showSection(adminLoginSection));
-            backButtonFromAdminLogin.addEventListener('click', () => showSection(introSection));
-            
-            adminLoginForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                if (adminPasswordInput.value === ADMIN_PASSWORD) {
-                    populateAdminStudentSelector();
-                    showSection(adminPanelSection);
+                if (student) {
+                    currentStudentFound = student;
+                    error.classList.add('hidden');
+                    showLoading(() => {
+                        document.getElementById('displayName').textContent = student.name;
+                        const p = student.class.split(' ');
+                        document.getElementById('displayClass').textContent = p[0];
+                        document.getElementById('displayMajor').textContent = p.slice(1).join(' ');
+                        showSection(dataProfileSection);
+                    });
                 } else {
-                    adminLoginError.classList.remove('hidden');
+                    error.classList.remove('hidden');
                 }
             });
 
-            adminStudentSelector.addEventListener('change', (e) => {
-                const name = e.target.value;
-                const data = masterStudentStatus[name];
-                adminSelectedStudentName.textContent = name;
-                adminM1.value = (data.m1 || 0).toFixed(2);
-                adminM2.value = (data.m2 || 0).toFixed(2);
-                adminUpdateFormContainer.classList.remove('hidden');
+            document.getElementById('viewScoresBtn').addEventListener('click', () => {
+                if (currentStudentFound) {
+                    showLoading(() => {
+                        document.getElementById('selectedStudentName').textContent = currentStudentFound.name;
+                        document.getElementById('selectedStudentNIS').textContent = currentStudentFound.nis;
+                        document.getElementById('selectedClassMajor').textContent = currentStudentFound.class;
+                        renderScoreCard(currentStudentFound.name);
+                        showSection(resultSection);
+                    });
+                }
             });
 
-            adminLogoutButton.addEventListener('click', () => showSection(introSection));
+            function renderScoreCard(name) {
+                const d = masterStudentStatus[name];
+                const m1 = d.m1 || 0; const m2 = d.m2 || 0; const m3 = d.m3 || 0;
+                
+                document.getElementById('statusCardContainer').innerHTML = `
+                    <div class="score-card-container p-10 sm:p-12 text-center animate-fade-in">
+                        <div class="space-y-10 text-left">
+                            ${createProgressBar("Dasar Program Keahlian", m1, "bg-blue-500")}
+                            ${createProgressBar("Mata Pelajaran Pilihan", m2, "bg-yellow-500")}
+                            ${createProgressBar("PKWU", m3, "bg-green-500")}
+                        </div>
+                    </div>`;
+            }
+
+            function createProgressBar(label, val, color) {
+                return `
+                    <div class="group">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-xs font-black text-gray-400 uppercase tracking-tighter">${label}</span>
+                            <span class="text-3xl font-black text-white">${val.toFixed(2)}</span>
+                        </div>
+                        <div class="w-full bg-white/10 h-4 rounded-full p-1 progress-3d">
+                            <div class="${color} h-full rounded-full transition-all duration-1000 shadow-lg" style="width: ${val}%"></div>
+                        </div>
+                    </div>`;
+            }
+
+            // Navigation Helpers
+            document.getElementById('backButtonFromIdentity').onclick = () => showSection(introSection);
+            document.getElementById('cancelProfileBtn').onclick = () => showSection(identitySection);
+            document.getElementById('backButtonFromResult').onclick = () => showSection(dataProfileSection);
+            document.getElementById('adminLoginLink').onclick = () => showSection(document.getElementById('adminLoginSection'));
+            document.getElementById('backButtonFromAdminLogin').onclick = () => showSection(introSection);
+
+            // Admin Logic
+            document.getElementById('adminLoginForm').onsubmit = (e) => {
+                e.preventDefault();
+                if (document.getElementById('adminPasswordInput').value === ADMIN_PASSWORD) {
+                    populateAdminSelector();
+                    showSection(document.getElementById('adminPanelSection'));
+                } else {
+                    document.getElementById('adminLoginError').classList.remove('hidden');
+                }
+            };
+
+            function populateAdminSelector() {
+                const s = document.getElementById('adminStudentSelector');
+                s.innerHTML = '<option value="" disabled selected>PILIH SISWA</option>';
+                Object.keys(masterStudentStatus).sort().forEach(n => {
+                    const o = document.createElement('option'); o.value = n; o.textContent = n; s.appendChild(o);
+                });
+            }
+
+            document.getElementById('adminStudentSelector').onchange = (e) => {
+                const d = masterStudentStatus[e.target.value];
+                document.getElementById('adminSelectedStudentName').textContent = d.name;
+                document.getElementById('adminM1').value = d.m1;
+                document.getElementById('adminM2').value = d.m2;
+                document.getElementById('adminM3').value = d.m3;
+                document.getElementById('adminUpdateFormContainer').classList.remove('hidden');
+            };
+
+            document.getElementById('adminLogoutButton').onclick = () => showSection(introSection);
         });
+
+        const ADMIN_PASSWORD = 'lab15.30';
     </script>
 
-    <!-- Firebase Logic -->
+    <!-- Firebase System -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-
     <script>
-    const firebaseConfig = {
-      apiKey: "",
-      authDomain: "dpib-system-v2.firebaseapp.com",
-      projectId: "dpib-system-v2",
-      storageBucket: "dpib-system-v2.firebasestorage.app",
-      messagingSenderId: "444034231596",
-      appId: "1:444034231596:web:087a500225bffabe7d5089"
-    };
-
-    const app = firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
-    async function loadData() {
-        try {
-            const snap = await db.collection("studentStatus").get();
-            snap.forEach(doc => {
-                if(masterStudentStatus[doc.id]) {
-                    masterStudentStatus[doc.id] = {...masterStudentStatus[doc.id], ...doc.data()};
-                }
-            });
-        } catch (e) { console.error(e); }
-    }
-    loadData();
-
-    document.getElementById('adminUpdateForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('adminStudentSelector').value;
-        const newData = {
-            m1: parseFloat(document.getElementById('adminM1').value) || 0,
-            m2: parseFloat(document.getElementById('adminM2').value) || 0
+        const firebaseConfig = {
+            apiKey: "",
+            authDomain: "dpib-system-v2.firebaseapp.com",
+            projectId: "dpib-system-v2",
+            storageBucket: "dpib-system-v2.firebasestorage.app",
+            messagingSenderId: "444034231596",
+            appId: "1:444034231596:web:087a500225bffabe7d5089"
         };
-        masterStudentStatus[name] = {...masterStudentStatus[name], ...newData};
-        try {
-            await db.collection("studentStatus").doc(name).set(newData, {merge:true});
-            const msg = document.getElementById('adminSaveMessage');
-            msg.textContent = "✔ Nilai ijazah berhasil disimpan!";
-            msg.classList.remove("hidden");
-            setTimeout(() => msg.classList.add("hidden"), 2500);
-        } catch (err) { console.error(err); }
-    });
-    </script> 
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
 
+        async function loadData() {
+            try {
+                const snap = await db.collection("studentStatus").get();
+                snap.forEach(doc => {
+                    if(masterStudentStatus[doc.id]) {
+                        masterStudentStatus[doc.id] = {...masterStudentStatus[doc.id], ...doc.data()};
+                    }
+                });
+            } catch (e) {}
+        }
+        loadData();
+
+        document.getElementById('adminUpdateForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('adminStudentSelector').value;
+            const newData = {
+                m1: parseFloat(document.getElementById('adminM1').value) || 0,
+                m2: parseFloat(document.getElementById('adminM2').value) || 0,
+                m3: parseFloat(document.getElementById('adminM3').value) || 0
+            };
+            masterStudentStatus[name] = {...masterStudentStatus[name], ...newData};
+            try {
+                await db.collection("studentStatus").doc(name).set(newData, {merge:true});
+                const msg = document.getElementById('adminSaveMessage');
+                msg.textContent = "BERHASIL DISIMPAN!";
+                msg.classList.remove("hidden");
+                setTimeout(() => msg.classList.add("hidden"), 2000);
+            } catch (err) {}
+        };
+    </script>
 </body>
 </html>
